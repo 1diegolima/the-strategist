@@ -4,10 +4,10 @@ import { fileURLToPath } from 'node:url'
 import { DatabaseSync } from 'node:sqlite'
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)))
-const databaseUrl = process.env.DATABASE_URL?.trim()
+const databaseUrl = process.env.DATABASE_URL?.trim() || process.env.POSTGRES_URL?.trim()
 
 if (process.env.VERCEL && !databaseUrl) {
-  throw new Error('DATABASE_URL precisa estar configurada na Vercel para persistir as execuções.')
+  throw new Error('Configure DATABASE_URL ou POSTGRES_URL na Vercel para persistir as execuções.')
 }
 
 let sqlite

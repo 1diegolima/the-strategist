@@ -36,12 +36,12 @@ O preview do frontend usa a API local iniciada separadamente com `npm run server
 
 ## Publicar na Vercel
 
-O projeto oferece uma função serverless em `api/[...path].mjs` e usa PostgreSQL hospedado no Neon quando `DATABASE_URL` está definida. Sem essa variável, a execução local continua usando `data/strategist.sqlite`; na Vercel, a aplicação exige `DATABASE_URL` para evitar armazenar dados em disco temporário.
+O projeto oferece uma função serverless em `api/[...path].mjs` e usa PostgreSQL hospedado no Neon quando `DATABASE_URL` ou `POSTGRES_URL` está definida. A integração Neon da Vercel normalmente fornece `POSTGRES_URL`. Sem essas variáveis, a execução local continua usando `data/strategist.sqlite`; na Vercel, a aplicação exige uma delas para evitar armazenar dados em disco temporário.
 
 1. Crie um banco PostgreSQL no Neon e copie a connection string pooled.
 2. Importe este repositório na Vercel. O `vercel.json` configura o build do Vite, o diretório `dist` e a função da API.
 3. Configure estas variáveis no projeto Vercel, em **Settings → Environment Variables**:
-   - `DATABASE_URL`: connection string do Neon.
+   - `POSTGRES_URL` (fornecida pela integração Neon) ou `DATABASE_URL`: connection string do Neon.
    - `AI_PROVIDER`: `openai-compatible`.
    - `AI_MODEL`: o modelo habilitado na sua conta Groq, por exemplo `openai/gpt-oss-120b`.
    - `AI_BASE_URL`: `https://api.groq.com/openai/v1`.
@@ -75,6 +75,6 @@ O catálogo e as combinações geopolíticas do jogo são hipotéticos; fronteir
 
 ## Dados e privacidade
 
-Localmente, as execuções são armazenadas em `data/strategist.sqlite`; na Vercel, são armazenadas no PostgreSQL do Neon configurado em `DATABASE_URL`. O arquivo local de banco é ignorado pelo Git. Não são inseridos dados demonstrativos. Execuções com falha também são registradas, mas excluídas das estatísticas de decisões concluídas.
+Localmente, as execuções são armazenadas em `data/strategist.sqlite`; na Vercel, são armazenadas no PostgreSQL do Neon configurado em `POSTGRES_URL` ou `DATABASE_URL`. O arquivo local de banco é ignorado pelo Git. Não são inseridos dados demonstrativos. Execuções com falha também são registradas, mas excluídas das estatísticas de decisões concluídas.
 
 O texto de justificativa é uma saída apresentada pelo modelo, não acesso ao seu raciocínio interno. Eventos propostos são enviados ao provedor configurado para que ele possa avaliá-los. Por padrão, o projeto usa Ollama local; ao configurar um provedor remoto, os dados enviados seguem a política desse serviço. Para comparações, mantenha o modelo e as configurações constantes e altere uma condição por vez.
